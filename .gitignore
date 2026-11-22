@@ -1,0 +1,15 @@
+# Lõi WordPress và dữ liệu tải lên: không đưa vào kho
+wordpress/*
+!wordpress/wp-content/
+wordpress/wp-content/*
+!wordpress/wp-content/themes/
+wordpress/wp-content/themes/*
+!wordpress/wp-content/themes/neve-tinhoc/
+!wordpress/wp-content/plugins/
+wordpress/wp-content/plugins/*
+!wordpress/wp-content/plugins/tai-lieu-bai-hoc/
+
+# Mật khẩu và file tạm
+wordpress/wp-config.php
+*.log
+*.zip
