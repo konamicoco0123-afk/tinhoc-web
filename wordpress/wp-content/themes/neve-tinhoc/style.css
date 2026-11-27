@@ -1,0 +1,14 @@
+/*
+Theme Name: Neve Tin học
+Theme URI: https://github.com/
+Description: Child theme của Neve cho website khóa học Tin học. Nội dung các trang chính nằm trong thư mục pages/ để quản lý bằng Git.
+Author: Nhóm bài tập lớn PTPM MNM
+Template: neve
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: neve-tinhoc
+*/
+
+/* CSS riêng của nhóm viết ở đây. Các trang trong pages/ hiện còn mang CSS riêng
+   trong thẻ <style>; sẽ được gom về file này ở bước tiếp theo. */
