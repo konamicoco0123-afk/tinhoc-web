@@ -16,7 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'neve-tinhoc', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+		// Font Be Vietnam Pro (Google Fonts). Bỏ dòng này nếu cần chạy hoàn toàn offline.
+		wp_enqueue_style( 'neve-tinhoc-font', 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap', array(), null );
+		wp_enqueue_style( 'neve-tinhoc', get_stylesheet_uri(), array( 'neve-tinhoc-font' ), wp_get_theme()->get( 'Version' ) );
 	},
 	20
 );
@@ -57,7 +59,14 @@ add_filter(
 			return $content;
 		}
 		// Ưu tiên 99 để chạy sau wpautop, tránh WordPress chèn thêm thẻ <p>, <br>.
-		return file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$raw = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		// Phòng khi file bị lưu sai bảng mã (PowerShell hay lưu UTF-16 có BOM).
+		if ( "\xFF\xFE" === substr( $raw, 0, 2 ) && function_exists( 'mb_convert_encoding' ) ) {
+			$raw = mb_convert_encoding( substr( $raw, 2 ), 'UTF-8', 'UTF-16LE' );
+		} elseif ( "\xEF\xBB\xBF" === substr( $raw, 0, 3 ) ) {
+			$raw = substr( $raw, 3 );
+		}
+		return $raw;
 	},
 	99
 );
