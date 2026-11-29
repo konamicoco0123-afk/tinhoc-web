@@ -3,7 +3,7 @@
 Định dạng theo Keep a Changelog. Giấy phép: GPL v2 trở lên.
 
 ## [Chưa phát hành]
-- Thêm bản dùng thử của nhóm cho các tính năng đang phát triển.
+- Script sao lưu và phục hồi database, uploads (`backup.bat`, `restore.bat`, `scripts/backup.sh`, `scripts/restore.sh`), hỗ trợ chạy tự động bằng cron trên Ubuntu.
 
 ## [0.1.0]
 ### Thêm

@@ -78,6 +78,24 @@ docker compose cp db:/tmp/tinhoc.sql database/tinhoc.sql
 ```
 Lưu ý: file này chứa tài khoản người dùng. Giữ kho ở chế độ Private, hoặc làm sạch dữ liệu trước khi công khai.
 
+## Sao lưu và phục hồi
+Sao lưu database (và thư mục `uploads`) vào thư mục `backups/` (không đưa vào Git):
+```
+backup.bat                                   (Windows)
+sh scripts/backup.sh                         (Linux, Mac, Ubuntu)
+```
+Phục hồi database từ một bản sao lưu (dữ liệu hiện tại sẽ bị thay):
+```
+restore.bat backups\tinhoc-20261129-0200.sql
+sh scripts/restore.sh backups/tinhoc-20261129-0200.sql
+```
+Tự động sao lưu trên Ubuntu bằng cron (mỗi ngày 2 giờ sáng, giữ 7 bản mới nhất; đổi số bản bằng biến `GIU_LAI`):
+```
+crontab -e
+0 2 * * * cd /duong/dan/tinhoc-web && sh scripts/backup.sh >> backups/backup.log 2>&1
+```
+Khôi phục thư mục `uploads`: giải nén `backups/uploads-<thời gian>` vào `wordpress/wp-content/`.
+
 ## Sự cố thường gặp
 - `failed to connect to the docker API`: mở Docker Desktop, đợi "Engine running".
 - Mở web thấy lỗi database: đợi 1-2 phút để MySQL nhập dữ liệu, tải lại.
