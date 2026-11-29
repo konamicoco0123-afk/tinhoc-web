@@ -1,2 +1,12 @@
 * text=auto eol=lf
 *.bat text eol=crlf
+# Tệp nhị phân: Git không được sửa xuống dòng
+*.zip binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp4 binary

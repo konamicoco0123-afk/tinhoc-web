@@ -1,4 +1,4 @@
-# Lõi WordPress, plugin tải về và dữ liệu tải lên: không đưa vào kho
+# Lõi WordPress và plugin tải về: không đưa vào kho (Docker tự tải)
 wordpress/*
 !wordpress/wp-content/
 wordpress/wp-content/*
@@ -8,16 +8,11 @@ wordpress/wp-content/themes/*
 !wordpress/wp-content/plugins/
 wordpress/wp-content/plugins/*
 !wordpress/wp-content/plugins/tai-lieu-bai-hoc/
+# Ảnh, tài liệu tải lên: đưa vào kho theo quyết định của nhóm
+!wordpress/wp-content/uploads/
 
-# Plugin không có trên wordpress.org: chia sẻ riêng, không đưa vào kho
-private-plugins/*
-!private-plugins/README.md
-
-# Mật khẩu và file tạm
-wordpress/wp-config.php
+# File tạm, bản sao lưu, gói nén ở thư mục gốc
 .env
 *.log
-*.zip
-
-# Bản sao lưu (tạo bởi backup.bat, scripts/backup.sh)
 backups/
+/*.zip

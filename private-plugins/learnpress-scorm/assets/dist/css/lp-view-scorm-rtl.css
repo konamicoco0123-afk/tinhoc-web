@@ -1,0 +1,41 @@
+/**
+ * Shared SCORM player styles (sidebar, toggle, item states).
+ *
+ * Imported by lp-scorm.scss (frontend) and lp-scorm-admin.scss (backend)
+ * to avoid duplicating the .lp-scorm-player block.
+ */
+/**
+ * Custom fullscreen view overlay.
+ *
+ * Applied directly to the target element; a close button is injected inside it.
+ */
+.lp-full-screen-view {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  z-index: 99999;
+  background: #fff;
+  overflow: auto;
+}
+.lp-full-screen-view__close {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 999999;
+  background: white;
+  color: #f10808;
+  border: 1px solid white;
+  border-radius: 4px;
+  padding: 0.5em 0.75em;
+  cursor: pointer;
+}
+.lp-full-screen-view__close:hover {
+  border-color: #f10808;
+}
+.lp-full-screen-view > div {
+  padding: 40px 10px 0;
+}

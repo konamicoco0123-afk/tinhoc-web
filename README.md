@@ -48,17 +48,16 @@ Lưu ý khi để web công khai: đặt mật khẩu quản trị mạnh, chỉ
 | `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (nội dung trang chủ, giới thiệu, liên hệ) |
 | `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm: tài liệu tải về của bài học, shortcode `[tai_lieu_bai_hoc]`, đếm lượt tải |
 | `CHANGELOG.md` | Nhật ký thay đổi theo phiên bản |
+| `wordpress/wp-content/uploads/` | Ảnh và tài liệu của khóa học |
 | `database/tinhoc.sql` | Dữ liệu mẫu, tự nhập ở lần chạy đầu |
 | `plugins.txt` | Danh sách plugin tải tự động (LearnPress 4.4.10, Neve 4.2.16 ghim trong script) |
-| `private-plugins/` | Plugin không có trên wordpress.org (chia sẻ riêng, không đưa vào Git) |
+| `private-plugins/` | Plugin không có trên wordpress.org (learnpress-scorm) |
 | `docker-compose.yml`, `nginx/`, `php/`, `scripts/` | Cấu hình môi trường |
 
-Không có trong kho (tải tự động hoặc để riêng): lõi WordPress, theme Neve, plugin tải về, `wp-config.php`, thư mục `uploads`.
+Không có trong kho (tải tự động): lõi WordPress, theme Neve, plugin tải về, `wp-config.php`.
 
 ## Plugin không có trên wordpress.org (learnpress-scorm)
-Plugin `learnpress-scorm` không tải được từ wordpress.org, nên không nằm trong kho. Xin file nén từ trưởng nhóm,
-giải nén thành `private-plugins/learnpress-scorm/` rồi chạy lại `docker compose run --rm wpcli`.
-Không có nó thì web vẫn chạy, chỉ thiếu chức năng SCORM.
+Plugin `learnpress-scorm` nằm trong `private-plugins/learnpress-scorm/` và đã có trong kho. `setup.bat` tự chép vào WordPress và bật lên.
 
 ## Làm việc hằng ngày
 - Sửa giao diện: sửa `style.css` hoặc `pages/*.html`, tải lại trình duyệt là thấy.
@@ -67,8 +66,7 @@ Không có nó thì web vẫn chạy, chỉ thiếu chức năng SCORM.
 - Mỗi người làm trên nhánh riêng, gửi Pull Request, không commit thẳng vào `main`.
 
 ## Ảnh và tài liệu của khóa học (uploads)
-Thư mục `wordpress/wp-content/uploads` không đưa vào Git (nặng). Xin file nén từ trưởng nhóm và giải nén vào thư mục đó.
-Nếu thiếu, trang vẫn chạy nhưng ảnh và tài liệu của bài học sẽ không hiện.
+Thư mục `wordpress/wp-content/uploads` đã có trong kho, nên clone về là có đủ ảnh và tài liệu. Kho vì thế nặng khoảng 230MB, lần clone đầu hơi lâu.
 
 ## Cập nhật dữ liệu mẫu (trưởng nhóm)
 Khi nội dung trong web thay đổi và cần chia sẻ, xuất lại database (chạy trong cmd, không dùng PowerShell):
