@@ -1,0 +1,11 @@
+.tlbh-danh-sach{margin:24px 0;padding:20px 22px;border:1px solid #dbe2ee;border-radius:12px;background:#fff}
+.tlbh-tieu-de{margin:0 0 12px;font-size:20px;font-weight:800}
+.tlbh-ds{list-style:none;margin:0;padding:0}
+.tlbh-muc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid #eef2f8}
+.tlbh-muc:last-child{border-bottom:0}
+.tlbh-loai{flex:none;padding:3px 10px;border-radius:6px;background:#ffd23f;color:#0f1b2d;font-size:13px;font-weight:700}
+.tlbh-lien-ket{font-weight:700;color:#1d4ed8;text-decoration:none}
+.tlbh-lien-ket:hover{text-decoration:underline}
+.tlbh-thong-tin{margin-left:auto;color:#52607a;font-size:14px}
+.tlbh-ghi-chu{margin:12px 0 0;color:#52607a;font-size:14px}
+@media(max-width:600px){.tlbh-thong-tin{margin-left:0;width:100%}}

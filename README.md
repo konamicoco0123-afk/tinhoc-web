@@ -46,7 +46,8 @@ Lưu ý khi để web công khai: đặt mật khẩu quản trị mạnh, chỉ
 | Thư mục / file | Nội dung |
 |---|---|
 | `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (nội dung trang chủ, giới thiệu, liên hệ) |
-| `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm (sắp làm) |
+| `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm: tài liệu tải về của bài học, shortcode `[tai_lieu_bai_hoc]`, đếm lượt tải |
+| `CHANGELOG.md` | Nhật ký thay đổi theo phiên bản |
 | `database/tinhoc.sql` | Dữ liệu mẫu, tự nhập ở lần chạy đầu |
 | `plugins.txt` | Danh sách plugin tải tự động (LearnPress 4.4.10, Neve 4.2.16 ghim trong script) |
 | `private-plugins/` | Plugin không có trên wordpress.org (chia sẻ riêng, không đưa vào Git) |
