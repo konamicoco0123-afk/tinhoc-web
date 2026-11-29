@@ -1,4 +1,4 @@
-# Lõi WordPress và dữ liệu tải lên: không đưa vào kho
+# Lõi WordPress, plugin tải về và dữ liệu tải lên: không đưa vào kho
 wordpress/*
 !wordpress/wp-content/
 wordpress/wp-content/*
@@ -9,7 +9,12 @@ wordpress/wp-content/themes/*
 wordpress/wp-content/plugins/*
 !wordpress/wp-content/plugins/tai-lieu-bai-hoc/
 
+# Plugin không có trên wordpress.org: chia sẻ riêng, không đưa vào kho
+private-plugins/*
+!private-plugins/README.md
+
 # Mật khẩu và file tạm
 wordpress/wp-config.php
+.env
 *.log
 *.zip

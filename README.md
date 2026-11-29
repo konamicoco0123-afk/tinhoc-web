@@ -1,38 +1,84 @@
-# Website khóa học Tin học (WordPress + Nginx + PHP-FPM + MySQL)
+# Website khóa học Tin học
 
-Chạy bằng Docker Compose, gồm 3 dịch vụ: `nginx`, `php` (PHP-FPM), `db` (MySQL).
+Website khóa học Tin học cho học sinh, xây dựng trên WordPress (theme Neve, plugin LearnPress).
+Nhóm phát triển child theme và plugin riêng. Giấy phép: GPL v2 trở lên (xem `LICENSE`).
 
 ## Yêu cầu
-- Cài Docker Desktop (Windows, Mac) hoặc Docker Engine + Compose (Linux).
-- Cổng 8080 còn trống. Lần chạy đầu cần có mạng để tải image.
+- Docker Desktop (Windows, Mac) hoặc Docker Engine với Compose (Linux)
+- Git
+- Có mạng ở lần chạy đầu (tải image, theme Neve, plugin)
+- Cổng 8080 còn trống
 
-## Chạy
-1. Giải nén thư mục này.
-2. Mở terminal trong thư mục, gõ:
+## Chạy lần đầu
+```
+git clone https://github.com/konamicoco0123-afk/tinhoc-web.git
+cd tinhoc-web
+setup.bat          (Windows)
+sh setup.sh        (Linux, Mac)
+```
+Hai lệnh bên trong script là `docker compose up -d` rồi `docker compose run --rm wpcli`.
+Lần đầu mất khoảng 3 đến 5 phút. Xong thì mở http://localhost:8080 .
 
-       docker compose up -d
+Tài khoản quản trị: hỏi trưởng nhóm (không ghi mật khẩu trong kho).
 
-3. Đợi khoảng 1 đến 2 phút (lần đầu MySQL nhập database), rồi mở http://localhost:8080
-4. Trang quản trị: http://localhost:8080/wp-admin
+## Chạy offline và đưa lên mạng (tùy chọn)
+Mặc định web chỉ chạy trên máy bạn tại http://localhost:8080 , không cần mạng, không cần tên miền hay hosting.
+Muốn cho người khác xem tạm thời (miễn phí), có hai cách, mở bằng profile riêng:
 
-## Tài khoản (SỬA trước khi nộp)
-- Quản trị: tài khoản gokaiku999 / mật khẩu gokaiku999
-- Học viên thử: tài khoản ttk15625@gmail.com / mật khẩu gokaiku999
+**Cách 1: Cloudflare Tunnel, không cần tài khoản (link đổi mỗi lần bật)**
+```
+docker compose --profile public up -d
+docker compose logs cloudflared
+```
+Tìm dòng có `https://....trycloudflare.com` trong log, đó là link công khai. Tắt: `docker compose stop cloudflared`.
 
-## Các lệnh hay dùng
-- Xem trạng thái: `docker compose ps`
-- Xem log: `docker compose logs -f nginx`
-- Tắt: `docker compose down`
-- Nhập lại database từ đầu: `docker compose down -v` rồi `docker compose up -d`
+**Cách 2: ngrok, link cố định (cần tài khoản ngrok miễn phí)**
+Sao chép `.env.example` thành `.env`, điền `NGROK_AUTHTOKEN` và `NGROK_DOMAIN` (lấy ở dashboard.ngrok.com), rồi:
+```
+docker compose --profile ngrok up -d
+```
+Tắt: `docker compose stop ngrok`.
 
-## Cấu trúc
-- `wordpress/`: source code (theme Neve, plugin LearnPress, tài liệu đã tải lên)
-- `database/tinhoc.sql`: database, tự nhập ở lần chạy đầu
-- `nginx/default.conf`: server block, dòng `fastcgi_pass php:9000` nối Nginx với PHP-FPM
-- `php/uploads.ini`: giới hạn tải lên
-- `docker-compose.yml`: khai báo 3 dịch vụ
+Lưu ý khi để web công khai: đặt mật khẩu quản trị mạnh, chỉ bật khi cần demo và tắt ngay sau đó.
+Địa chỉ site tự theo link đang truy cập, nên không cần sửa cấu hình. Ảnh chèn thẳng bằng địa chỉ localhost trong nội dung bài học (nếu có) sẽ không hiện qua link công khai.
 
-## Xử lý sự cố
-- Báo cổng 8080 đã dùng: đổi `"8080:80"` trong `docker-compose.yml`, và đổi `WP_HOME`, `WP_SITEURL` trong `wordpress/wp-config.php` cho cùng cổng mới.
-- Linux, không tải được file lên: `sudo chown -R 33:33 wordpress`
-- Trang chủ báo lỗi kết nối database: đợi thêm, MySQL còn đang nhập dữ liệu, xem `docker compose logs db`
+## Những gì có trong kho
+| Thư mục / file | Nội dung |
+|---|---|
+| `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (nội dung trang chủ, giới thiệu, liên hệ) |
+| `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm (sắp làm) |
+| `database/tinhoc.sql` | Dữ liệu mẫu, tự nhập ở lần chạy đầu |
+| `plugins.txt` | Danh sách plugin tải tự động (LearnPress 4.4.10, Neve 4.2.16 ghim trong script) |
+| `private-plugins/` | Plugin không có trên wordpress.org (chia sẻ riêng, không đưa vào Git) |
+| `docker-compose.yml`, `nginx/`, `php/`, `scripts/` | Cấu hình môi trường |
+
+Không có trong kho (tải tự động hoặc để riêng): lõi WordPress, theme Neve, plugin tải về, `wp-config.php`, thư mục `uploads`.
+
+## Plugin không có trên wordpress.org (learnpress-scorm)
+Plugin `learnpress-scorm` không tải được từ wordpress.org, nên không nằm trong kho. Xin file nén từ trưởng nhóm,
+giải nén thành `private-plugins/learnpress-scorm/` rồi chạy lại `docker compose run --rm wpcli`.
+Không có nó thì web vẫn chạy, chỉ thiếu chức năng SCORM.
+
+## Làm việc hằng ngày
+- Sửa giao diện: sửa `style.css` hoặc `pages/*.html`, tải lại trình duyệt là thấy.
+- Lỗi PHP: xem `docker compose exec php tail -f /var/www/html/wp-content/debug.log`
+- Tắt: `docker compose down` (giữ dữ liệu). Làm lại từ đầu: `docker compose down -v` rồi chạy lại setup.
+- Mỗi người làm trên nhánh riêng, gửi Pull Request, không commit thẳng vào `main`.
+
+## Ảnh và tài liệu của khóa học (uploads)
+Thư mục `wordpress/wp-content/uploads` không đưa vào Git (nặng). Xin file nén từ trưởng nhóm và giải nén vào thư mục đó.
+Nếu thiếu, trang vẫn chạy nhưng ảnh và tài liệu của bài học sẽ không hiện.
+
+## Cập nhật dữ liệu mẫu (trưởng nhóm)
+Khi nội dung trong web thay đổi và cần chia sẻ, xuất lại database (chạy trong cmd, không dùng PowerShell):
+```
+docker compose exec -T db sh -c "mysqldump -uwpuser -ptinhoc_pass --no-tablespaces --default-character-set=utf8mb4 wordpress > /tmp/tinhoc.sql"
+docker compose cp db:/tmp/tinhoc.sql database/tinhoc.sql
+```
+Lưu ý: file này chứa tài khoản người dùng. Giữ kho ở chế độ Private, hoặc làm sạch dữ liệu trước khi công khai.
+
+## Sự cố thường gặp
+- `failed to connect to the docker API`: mở Docker Desktop, đợi "Engine running".
+- Mở web thấy lỗi database: đợi 1-2 phút để MySQL nhập dữ liệu, tải lại.
+- Cổng 8080 bận: đổi `"8080:80"` trong `docker-compose.yml` và hai dòng `WP_HOME`, `WP_SITEURL` cho cùng cổng.
+- Linux, không tải file lên được: `sudo chown -R 33:33 wordpress/wp-content/uploads`
