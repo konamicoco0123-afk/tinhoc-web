@@ -70,3 +70,89 @@ add_filter(
 	},
 	99
 );
+
+add_filter(
+	'the_content',
+	function ( $content ) {
+		return str_replace(
+			array(
+				'http://192.168.61.128/wp-content/uploads/',
+				'http://100.121.222.96/wp-content/uploads/',
+			),
+			content_url( '/uploads/' ),
+			$content
+		);
+	},
+	100
+);
+
+add_filter(
+	'the_content',
+	function ( $content ) {
+		$uploads      = wp_upload_dir();
+		$uploads_path = untrailingslashit( wp_parse_url( $uploads['baseurl'], PHP_URL_PATH ) );
+		$uploads_dir  = trailingslashit( wp_normalize_path( $uploads['basedir'] ) );
+
+		return preg_replace_callback(
+			'~<a\b(?![^>]*\bdownload(?:\s|=|>))[^>]*\bhref=(["\'])([^"\']+\.docx)(?:\?[^"\']*)?\1[^>]*>(.*?)</a>~is',
+			function ( $matches ) use ( $uploads, $uploads_path, $uploads_dir ) {
+				$document_url  = html_entity_decode( $matches[2], ENT_QUOTES, 'UTF-8' );
+				$document_path = rawurldecode( (string) wp_parse_url( $document_url, PHP_URL_PATH ) );
+				if ( 0 !== strpos( $document_path, $uploads_path . '/' ) ) {
+					return $matches[0];
+				}
+
+				$relative_path = substr( $document_path, strlen( $uploads_path ) + 1 );
+				$pdf_relative  = preg_replace( '/\.docx$/i', '.pdf', $relative_path );
+				$pdf_path      = wp_normalize_path( $uploads_dir . $pdf_relative );
+				if ( 0 !== strpos( $pdf_path, $uploads_dir ) || ! is_file( $pdf_path ) ) {
+					return $matches[0];
+				}
+
+				$label = trim( wp_strip_all_tags( $matches[3] ) );
+				if ( '' === $label ) {
+					$label = 'Tài liệu';
+				}
+
+				return sprintf(
+					'<span class="th-document-links"><a href="%1$s" target="_blank" rel="noopener">%2$s</a><a href="%3$s" download data-th-file-download>%4$s</a></span>',
+					esc_url( preg_replace( '/\.docx$/i', '.pdf', $document_url ) ),
+					esc_html( 'Xem ' . $label . ' (PDF)' ),
+					esc_url( $document_url ),
+					esc_html( 'Tải bản Word' )
+				);
+			},
+			$content
+		);
+	},
+	110
+);
+
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! is_singular( 'lp_course' ) ) {
+			return;
+		}
+		echo '<script>
+			(function () {
+				var mobile = window.matchMedia("(max-width: 820px)");
+				var toggle = document.getElementById("sidebar-toggle");
+				if (!toggle) return;
+				if (mobile.matches && !toggle.checked) toggle.click();
+				document.body.classList.toggle("mobile-curriculum-open", mobile.matches && !toggle.checked);
+				toggle.addEventListener("change", function () {
+					document.body.classList.toggle("mobile-curriculum-open", mobile.matches && !toggle.checked);
+				});
+			})();
+		</script>';
+	},
+	100
+);
+
+add_filter(
+	'theme_mod_footer_copyright_content',
+	function () {
+		return '&copy; ' . gmdate( 'Y' ) . ' Tinhocchuyennghiep · Học Tin học miễn phí.';
+	}
+);
