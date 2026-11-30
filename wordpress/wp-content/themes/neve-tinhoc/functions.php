@@ -74,6 +74,28 @@ add_filter(
 add_filter(
 	'the_content',
 	function ( $content ) {
+		if ( is_admin() || ! is_singular( 'lp_course' ) ) {
+			return $content;
+		}
+
+		$course = get_queried_object();
+		if ( ! $course instanceof WP_Post || 'chu-de-4a-su-dung-bang-tinh-dien-tu-nang-cao' !== $course->post_name ) {
+			return $content;
+		}
+
+		$file = get_stylesheet_directory() . '/courses/chu-de-4a.html';
+		if ( ! is_readable( $file ) ) {
+			return $content;
+		}
+
+		return file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	},
+	99
+);
+
+add_filter(
+	'the_content',
+	function ( $content ) {
 		return str_replace(
 			array(
 				'http://192.168.61.128/wp-content/uploads/',

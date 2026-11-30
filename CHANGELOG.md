@@ -6,6 +6,7 @@
 - Làm mới giao diện trang danh sách và chi tiết khóa học LearnPress.
 - Sửa poster trang chủ, footer mặc định, cải thiện trình xem bài học trên điện thoại và chuẩn hóa liên kết tệp tải từ Ubuntu.
 - Tạo bản PDF để xem trực tiếp tài liệu Word trong trình duyệt, đồng thời giữ link tải bản DOCX.
+- Thiết kế phần giới thiệu riêng cho khóa học Chủ đề 4A: Sử dụng bảng tính điện tử nâng cao.
 - Script sao lưu và phục hồi database, uploads (`backup.bat`, `restore.bat`, `scripts/backup.sh`, `scripts/restore.sh`), hỗ trợ chạy tự động bằng cron trên Ubuntu.
 
 ## [0.1.0]

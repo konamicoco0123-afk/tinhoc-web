@@ -45,7 +45,7 @@ Lưu ý khi để web công khai: đặt mật khẩu quản trị mạnh, chỉ
 ## Những gì có trong kho
 | Thư mục / file | Nội dung |
 |---|---|
-| `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (nội dung trang chủ, giới thiệu, liên hệ) |
+| `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (trang chủ, giới thiệu, liên hệ), `courses/*.html` (mô tả khóa học tùy chỉnh) |
 | `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm: tài liệu tải về của bài học, shortcode `[tai_lieu_bai_hoc]`, đếm lượt tải |
 | `CHANGELOG.md` | Nhật ký thay đổi theo phiên bản |
 | `wordpress/wp-content/uploads/` | Ảnh và tài liệu của khóa học |
