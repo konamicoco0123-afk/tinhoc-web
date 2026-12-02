@@ -3,6 +3,10 @@
 Định dạng theo Keep a Changelog. Giấy phép: GPL v2 trở lên.
 
 ## [Chưa phát hành]
+- Hiển thị rõ nút quay lại khóa học trong trình xem bài học.
+- Ngăn phần giới thiệu khóa 4A thay thế nội dung các bài học khi xem trong LearnPress.
+- Thêm hai giáo viên và địa chỉ lên trang Giới thiệu.
+- Mở rộng thẻ khóa học liên quan để không bị bó hẹp khi số khóa gợi ý ít.
 - Làm mới giao diện trang danh sách và chi tiết khóa học LearnPress.
 - Sửa poster trang chủ, footer mặc định, cải thiện trình xem bài học trên điện thoại và chuẩn hóa liên kết tệp tải từ Ubuntu.
 - Tạo bản PDF để xem trực tiếp tài liệu Word trong trình duyệt, đồng thời giữ link tải bản DOCX.

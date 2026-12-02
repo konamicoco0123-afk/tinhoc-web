@@ -79,7 +79,13 @@ add_filter(
 		}
 
 		$course = get_queried_object();
-		if ( ! $course instanceof WP_Post || 'chu-de-4a-su-dung-bang-tinh-dien-tu-nang-cao' !== $course->post_name ) {
+		$current_post = get_post();
+		if (
+			! $course instanceof WP_Post ||
+			! $current_post instanceof WP_Post ||
+			$current_post->ID !== $course->ID ||
+			'chu-de-4a-su-dung-bang-tinh-dien-tu-nang-cao' !== $course->post_name
+		) {
 			return $content;
 		}
 

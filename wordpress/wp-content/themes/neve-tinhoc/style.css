@@ -4,7 +4,7 @@ Theme URI: https://github.com/konamicoco0123-afk/tinhoc-web
 Description: Child theme của Neve cho website khóa học Tin học. Nội dung các trang chính nằm trong thư mục pages/ để quản lý bằng Git.
 Author: Nhóm bài tập lớn PTPM MNM
 Template: neve
-Version: 0.2.9
+Version: 0.2.11
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: neve-tinhoc
@@ -96,13 +96,17 @@ Text Domain: neve-tinhoc
 .th-two p{color:var(--muted)}
 .th-two p+p{margin-top:14px}
 .th-teacher{display:flex;gap:22px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:24px;background:#fff;margin-top:28px}
+.th-teachers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.th-teachers .th-teacher{height:100%;flex-direction:column;align-items:center;text-align:center;margin-top:0}
 .th-avatar{flex:none;width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
 .th-teacher p{color:var(--muted);margin-top:4px}
+.th-location{max-width:760px;margin:0 auto}
+.th-location p{margin-top:8px;color:var(--ink);font-size:18px;font-weight:600;line-height:1.7}
 
 /* ===== Điện thoại ===== */
 @media(max-width:820px){
  .th section{padding:52px 0}
- .th-hero--home .th-wrap,.th-course,.th-two,.th-grid,.th-steps{grid-template-columns:1fr}
+ .th-hero--home .th-wrap,.th-course,.th-two,.th-grid,.th-steps,.th-teachers{grid-template-columns:1fr}
  .th-course-img{min-height:0;aspect-ratio:16/9}
  .th-win{box-shadow:5px 5px 0 var(--ink)}
  .th-teacher{flex-direction:column;text-align:center}
@@ -291,6 +295,19 @@ body.single-lp_course .lp-single-course-main__left{
 }
 body.single-lp_course .lp-single-course-main__right{
   width:auto;
+}
+body.single-lp_course .lp-list-courses-related ul.lp-courses-related{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),360px));
+  justify-content:start;
+  gap:26px;
+  margin:0;
+  padding:0;
+}
+body.single-lp_course .lp-list-courses-related ul.lp-courses-related > li.course{
+  width:auto!important;
+  margin:0;
+  padding:0;
 }
 body.single-lp_course .lp-single-course-main__right__inner{
   position:sticky;
@@ -808,6 +825,35 @@ body.course-item-popup #popup-header{
   border-bottom:1px solid #e0e8f4;
   background:#fff;
 }
+body.course-item-popup #popup-course .back-course{
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:9px;
+  height:42px;
+  margin:0 14px;
+  padding:0 14px;
+  border:1px solid #bfd2fb;
+  border-radius:9px;
+  color:#1d4ed8!important;
+  background:#eef4ff;
+  line-height:1.2;
+  text-decoration:none;
+  white-space:nowrap;
+}
+body.course-item-popup #popup-course .back-course::after{
+  content:"Quay lại khóa học";
+  font-size:14px;
+  font-weight:700;
+}
+body.course-item-popup #popup-course .back-course:hover{
+  background:#e2ecff;
+  color:#173da9!important;
+}
+body.course-item-popup #popup-course .back-course:focus-visible{
+  outline:3px solid #ffd23f;
+  outline-offset:-4px;
+}
 body.course-item-popup #popup-sidebar{
   border-right:1px solid #e0e8f4;
   background:#fff;
@@ -1010,6 +1056,15 @@ body.course-item-popup .course-item-nav{
     z-index:10002;
     width:100%!important;
     margin:0!important;
+  }
+  body.course-item-popup #popup-course .back-course{
+    gap:6px;
+    margin:0 8px;
+    padding:0 10px;
+  }
+  body.course-item-popup #popup-course .back-course::after{
+    content:"Quay lại";
+    font-size:13px;
   }
   body.course-item-popup .content-item-wrap,
   body.course-item-popup .comments-area,
