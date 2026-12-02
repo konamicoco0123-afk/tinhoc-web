@@ -65,6 +65,11 @@ Plugin `learnpress-scorm` nằm trong `private-plugins/learnpress-scorm/` và đ
 - Tắt: `docker compose down` (giữ dữ liệu). Làm lại từ đầu: `docker compose down -v` rồi chạy lại setup.
 - Mỗi người làm trên nhánh riêng, gửi Pull Request, không commit thẳng vào `main`.
 
+### Đẩy source giao diện lên GitHub (Windows)
+Chạy `push-source.bat` ở thư mục gốc dự án. Script chỉ stage file này, `README.md`, `CHANGELOG.md` và child theme `neve-tinhoc`; hiển thị danh sách file, yêu cầu nhập nội dung commit và xác nhận trước khi push lên `origin/main`.
+
+Script không đưa database, backup, uploads hay các thay đổi khác vào commit; cũng không triển khai website hoặc đồng bộ dữ liệu. Cần đang ở nhánh `main`, không có file stage sẵn và đã có commit mới nhất từ GitHub. Các source ngoài child theme cần được commit riêng.
+
 ## Ảnh và tài liệu của khóa học (uploads)
 Thư mục `wordpress/wp-content/uploads` đã có trong kho, nên clone về là có đủ ảnh và tài liệu. Kho vì thế nặng khoảng 230MB, lần clone đầu hơi lâu.
 
