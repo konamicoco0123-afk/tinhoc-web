@@ -94,7 +94,8 @@ add_filter(
 			return $content;
 		}
 
-		return file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$course_content = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		return do_shortcode( $course_content );
 	},
 	99
 );
@@ -106,6 +107,7 @@ add_filter(
 			array(
 				'http://192.168.61.128/wp-content/uploads/',
 				'http://100.121.222.96/wp-content/uploads/',
+				'http://localhost:8080/wp-content/uploads/',
 			),
 			content_url( '/uploads/' ),
 			$content

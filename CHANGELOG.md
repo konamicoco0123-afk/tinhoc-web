@@ -3,6 +3,7 @@
 Định dạng theo Keep a Changelog. Giấy phép: GPL v2 trở lên.
 
 ## [Chưa phát hành]
+- Hiển thị danh sách tài liệu học tập trong trang khóa 4A và xử lý shortcode khi nạp nội dung tùy chỉnh.
 - Làm mới trang chủ để giới thiệu cả khóa 4A và khóa B, cập nhật nội dung kỹ năng và lộ trình học cho hai chủ đề.
 - Hiển thị rõ nút quay lại khóa học trong trình xem bài học.
 - Ngăn phần giới thiệu khóa 4A thay thế nội dung các bài học khi xem trong LearnPress.
