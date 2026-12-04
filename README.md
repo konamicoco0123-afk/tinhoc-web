@@ -48,6 +48,7 @@ Lưu ý khi để web công khai: đặt mật khẩu quản trị mạnh, chỉ
 | `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (trang chủ, giới thiệu, liên hệ), `courses/*.html` (mô tả khóa học tùy chỉnh) |
 | `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm: tài liệu tải về của bài học, shortcode `[tai_lieu_bai_hoc]`, đếm lượt tải |
 | `wordpress/wp-content/plugins/thong-ke-truy-cap/` | Plugin thống kê lượt xem trang và khóa học theo ngày, xem trong trang quản trị |
+| `wordpress/wp-content/plugins/tro-ly-hoc-tap/` | Chatbot FAQ cục bộ, trả lời câu hỏi thường gặp ngay trên trình duyệt, dùng được offline |
 | `CHANGELOG.md` | Nhật ký thay đổi theo phiên bản |
 | `wordpress/wp-content/uploads/` | Ảnh và tài liệu của khóa học |
 | `database/tinhoc.sql` | Dữ liệu mẫu, tự nhập ở lần chạy đầu |

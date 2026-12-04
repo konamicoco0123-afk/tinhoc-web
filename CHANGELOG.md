@@ -3,6 +3,7 @@
 Định dạng theo Keep a Changelog. Giấy phép: GPL v2 trở lên.
 
 ## [Chưa phát hành]
+- Mở rộng chatbot FAQ cục bộ với cách hỏi tương đương, hướng dẫn bắt đầu học và tóm tắt nội dung hai khóa; không cần API, không lưu hội thoại, dùng được offline.
 - Thêm plugin thống kê lượt xem trang và khóa học theo ngày, xem báo cáo 7/30 ngày trong trang quản trị; không lưu dữ liệu định danh.
 - Hiển thị danh sách tài liệu học tập trong trang khóa 4A và xử lý shortcode khi nạp nội dung tùy chỉnh.
 - Làm mới trang chủ để giới thiệu cả khóa 4A và khóa B, cập nhật nội dung kỹ năng và lộ trình học cho hai chủ đề.
