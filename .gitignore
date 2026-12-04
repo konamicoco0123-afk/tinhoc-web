@@ -8,6 +8,7 @@ wordpress/wp-content/themes/*
 !wordpress/wp-content/plugins/
 wordpress/wp-content/plugins/*
 !wordpress/wp-content/plugins/tai-lieu-bai-hoc/
+!wordpress/wp-content/plugins/thong-ke-truy-cap/
 # Ảnh, tài liệu tải lên: đưa vào kho theo quyết định của nhóm
 !wordpress/wp-content/uploads/
 

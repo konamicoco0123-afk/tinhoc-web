@@ -47,6 +47,7 @@ services:
       - ./wordpress/wp-content/themes/neve-tinhoc:/var/www/html/wp-content/themes/neve-tinhoc   # child theme của nhóm
       - ./wordpress/wp-content/uploads:/var/www/html/wp-content/uploads                           # ảnh, tài liệu (không đưa vào Git)
       - ./wordpress/wp-content/plugins/tai-lieu-bai-hoc:/var/www/html/wp-content/plugins/tai-lieu-bai-hoc   # plugin của nhóm
+      - ./wordpress/wp-content/plugins/thong-ke-truy-cap:/var/www/html/wp-content/plugins/thong-ke-truy-cap   # plugin thống kê truy cập
       - ./php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
 
   nginx:                                # Nginx nhận yêu cầu, chuyển .php cho PHP-FPM
@@ -61,6 +62,7 @@ services:
       - ./wordpress/wp-content/themes/neve-tinhoc:/var/www/html/wp-content/themes/neve-tinhoc:ro
       - ./wordpress/wp-content/uploads:/var/www/html/wp-content/uploads:ro
       - ./wordpress/wp-content/plugins/tai-lieu-bai-hoc:/var/www/html/wp-content/plugins/tai-lieu-bai-hoc:ro
+      - ./wordpress/wp-content/plugins/thong-ke-truy-cap:/var/www/html/wp-content/plugins/thong-ke-truy-cap:ro
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
 
   wpcli:                                # công cụ dòng lệnh WordPress, chỉ chạy khi gọi: docker compose run --rm wpcli
@@ -77,6 +79,7 @@ services:
       - wp_core:/var/www/html
       - ./wordpress/wp-content/themes/neve-tinhoc:/var/www/html/wp-content/themes/neve-tinhoc
       - ./wordpress/wp-content/plugins/tai-lieu-bai-hoc:/var/www/html/wp-content/plugins/tai-lieu-bai-hoc
+      - ./wordpress/wp-content/plugins/thong-ke-truy-cap:/var/www/html/wp-content/plugins/thong-ke-truy-cap
       - ./scripts:/scripts:ro
       - ./plugins.txt:/plugins.txt:ro
       - ./private-plugins:/private-plugins:ro

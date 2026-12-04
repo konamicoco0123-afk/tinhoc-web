@@ -47,6 +47,9 @@ done
 echo "== Plugin của nhóm: tai-lieu-bai-hoc =="
 if [ -d wp-content/plugins/tai-lieu-bai-hoc ]; then $WP plugin activate tai-lieu-bai-hoc || true; fi
 
+echo "== Plugin của nhóm: thong-ke-truy-cap =="
+if [ -d wp-content/plugins/thong-ke-truy-cap ]; then $WP plugin activate thong-ke-truy-cap || true; fi
+
 echo "== Bật theme con neve-tinhoc =="
 $WP theme activate neve-tinhoc
 $WP rewrite flush >/dev/null 2>&1 || true
