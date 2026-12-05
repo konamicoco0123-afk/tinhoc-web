@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Trợ lý học tập FAQ
  * Description:       Chatbot FAQ offline, tự động dùng Groq online khi câu hỏi nằm ngoài FAQ.
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nhóm bài tập lớn PTPM MNM
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Tinhoc_FAQ_Chatbot {
 
-	const VERSION = '0.2.0';
+	const VERSION = '0.2.1';
 
 	public static function khoi_tao() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'nap_tai_nguyen' ) );
@@ -223,7 +223,7 @@ class Tinhoc_FAQ_Chatbot {
 			);
 		}
 
-		$system_prompt = 'Bạn là trợ lý FAQ của website khóa học tin học. Chỉ được dùng thông tin trong danh sách FAQ được cung cấp. Nếu câu hỏi không liên quan hoặc không thể xác minh bằng danh sách FAQ, hãy nói ngắn gọn rằng chưa có thông tin xác thực và đề nghị liên hệ giáo viên. Không bịa đặt. Trả lời bằng tiếng Việt, không quá 3 câu.';
+		$system_prompt = 'Bạn là trợ lý hỗ trợ học tin học trên website khóa học. Ưu tiên thông tin trong danh sách FAQ được cung cấp. Có thể giải thích ngắn gọn các kiến thức tin học cơ bản, đặc biệt là Excel và làm video, bằng tiếng Việt, không bịa đặt. Nếu câu hỏi liên quan đến thông tin cụ thể mà không có trong danh sách FAQ, hãy nói ngắn gọn rằng trang chưa xác minh thông tin đó và đề nghị liên hệ giáo viên. Không quá 3 câu.';
 		$messages = array(
 			array(
 				'role'    => 'system',
