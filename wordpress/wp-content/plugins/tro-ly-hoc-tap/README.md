@@ -25,4 +25,4 @@ Thêm khóa API vào `wp-config.php`, trước dòng `/* That's all, stop editin
 define( 'GROQ_API_KEY', 'thay-bang-khoa-groq-cua-ban' );
 ```
 
-Không commit khóa vào Git hoặc gửi khóa trong chat. Sau khi thêm khóa và kích hoạt lại plugin, câu hỏi ngoài FAQ sẽ gọi mô hình `llama-3.1-8b-instant` qua Groq. Nếu khóa không được cấu hình, chatbot tiếp tục hoạt động ở chế độ FAQ offline.
+Không commit khóa vào Git hoặc gửi khóa trong chat. Sau khi thêm khóa và kích hoạt lại plugin, câu hỏi ngoài FAQ sẽ gọi mô hình `openai/gpt-oss-20b` qua Groq. Nếu khóa không được cấu hình, chatbot tiếp tục hoạt động ở chế độ FAQ offline.
