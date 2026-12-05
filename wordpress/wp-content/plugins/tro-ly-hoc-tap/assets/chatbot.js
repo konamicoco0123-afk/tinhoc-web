@@ -102,6 +102,7 @@
 
 			messages.appendChild(message);
 			messages.scrollTop = messages.scrollHeight;
+			return message;
 		}
 
 		function findAnswer(question) {
@@ -131,6 +132,31 @@
 			return bestMatch;
 		}
 
+		function askOnline(question) {
+			var body = new URLSearchParams();
+			body.set('action', 'tinhoc_chatbot_ask');
+			body.set('nonce', data.ai_nonce);
+			body.set('question', question);
+
+			return fetch(data.ajax_url, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				credentials: 'same-origin',
+				body: body.toString()
+			}).then(function (response) {
+				return response.json();
+			}).then(function (result) {
+				if (!result || result.success !== true || !result.data || !result.data.answer) {
+					throw new Error(result && result.data && result.data.message
+						? result.data.message
+						: data.fallback);
+				}
+				return result.data.answer;
+			});
+		}
+
 		function answerQuestion(question) {
 			var cleanQuestion = question.trim();
 			if (!cleanQuestion) {
@@ -141,6 +167,21 @@
 			var answer = findAnswer(cleanQuestion);
 			if (answer) {
 				addMessage(answer.answer, 'bot', answer.links);
+			} else if (data.ai_enabled) {
+				var loading = addMessage(data.ai_loading, 'bot');
+				send.disabled = true;
+				input.disabled = true;
+				askOnline(cleanQuestion).then(function (aiAnswer) {
+					loading.remove();
+					addMessage(aiAnswer, 'bot');
+				}).catch(function (error) {
+					loading.remove();
+					addMessage(error.message || data.fallback, 'bot', data.fallback_links);
+				}).finally(function () {
+					send.disabled = false;
+					input.disabled = false;
+					input.focus();
+				});
 			} else {
 				addMessage(data.fallback, 'bot', data.fallback_links);
 			}
