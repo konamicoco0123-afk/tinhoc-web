@@ -245,7 +245,7 @@ class Tinhoc_FAQ_Chatbot {
 				),
 				'body' => wp_json_encode(
 					array(
-						'model'       => 'llama-3.1-8b-instant',
+						'model'       => 'openai/gpt-oss-20b',
 						'messages'    => $messages,
 						'temperature' => 0.1,
 						'max_tokens'  => 300,
@@ -261,6 +261,31 @@ class Tinhoc_FAQ_Chatbot {
 		$status_code = (int) wp_remote_retrieve_response_code( $response );
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( $status_code < 200 || $status_code >= 300 || ! is_array( $body ) ) {
+			$error_code = is_array( $body ) && isset( $body['error']['code'] )
+				? sanitize_text_field( (string) $body['error']['code'] )
+				: '';
+			$error_type = is_array( $body ) && isset( $body['error']['type'] )
+				? sanitize_text_field( (string) $body['error']['type'] )
+				: '';
+
+			error_log(
+				sprintf(
+					'Tinhoc FAQ: Groq request failed (HTTP %d, code %s, type %s).',
+					$status_code,
+					$error_code ?: 'unknown',
+					$error_type ?: 'unknown'
+				)
+			);
+
+			if ( 401 === $status_code || 403 === $status_code ) {
+				wp_send_json_error( array( 'message' => 'Khóa API Groq không hợp lệ hoặc không có quyền truy cập.' ), 502 );
+			}
+			if ( 429 === $status_code ) {
+				wp_send_json_error( array( 'message' => 'Groq đã đạt giới hạn miễn phí hoặc hạn mức. Vui lòng thử lại sau.' ), 429 );
+			}
+			if ( 400 === $status_code || 404 === $status_code ) {
+				wp_send_json_error( array( 'message' => 'Mô hình Groq không còn khả dụng hoặc yêu cầu không hợp lệ.' ), 502 );
+			}
 			wp_send_json_error( array( 'message' => 'Dịch vụ AI đang tạm gián đoạn.' ), 502 );
 		}
 
