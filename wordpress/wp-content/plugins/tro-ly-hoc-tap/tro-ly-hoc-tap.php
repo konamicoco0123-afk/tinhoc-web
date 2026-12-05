@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Trợ lý học tập FAQ
- * Description:       Chatbot tra cứu câu hỏi thường gặp ngay trên thiết bị, không cần API hoặc Internet.
- * Version:           0.1.3
+ * Description:       Chatbot FAQ offline, tự động dùng Groq online khi câu hỏi nằm ngoài FAQ.
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nhóm bài tập lớn PTPM MNM
@@ -17,10 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Tinhoc_FAQ_Chatbot {
 
-	const VERSION = '0.1.3';
+	const VERSION = '0.2.0';
 
 	public static function khoi_tao() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'nap_tai_nguyen' ) );
+		add_action( 'wp_ajax_nopriv_tinhoc_chatbot_ask', array( __CLASS__, 'tra_loi_ai' ) );
+		add_action( 'wp_ajax_tinhoc_chatbot_ask', array( __CLASS__, 'tra_loi_ai' ) );
 	}
 
 	public static function nap_tai_nguyen() {
@@ -53,8 +55,12 @@ class Tinhoc_FAQ_Chatbot {
 			'greeting'    => 'Chào em! Mình có thể giúp tìm thông tin về khóa học, tài liệu và đăng nhập.',
 			'placeholder' => 'Nhập câu hỏi thường gặp…',
 			'send'        => 'Gửi',
-			'note'        => 'Câu hỏi được tra cứu ngay trên thiết bị; không gửi đi nơi khác.',
+			'note'        => 'FAQ được tra cứu ngay trên thiết bị. Câu hỏi chưa khớp có thể được gửi an toàn đến Groq để trả lời.',
 			'fallback'    => 'Mình chưa tìm thấy câu trả lời trong mục FAQ. Em có thể xem danh sách khóa học hoặc liên hệ giáo viên để được hỗ trợ.',
+			'ai_loading'  => 'Đang tìm câu trả lời…',
+			'ajax_url'    => admin_url( 'admin-ajax.php' ),
+			'ai_nonce'    => wp_create_nonce( 'tinhoc_chatbot_ai' ),
+			'ai_enabled'  => (bool) self::lay_khoa_groq(),
 			'faqs'        => array(
 				array(
 					'question' => 'Các khóa học có mất phí không?',
@@ -175,6 +181,95 @@ class Tinhoc_FAQ_Chatbot {
 				),
 			),
 		);
+	}
+
+	private static function lay_khoa_groq() {
+		if ( defined( 'GROQ_API_KEY' ) && is_string( GROQ_API_KEY ) ) {
+			return trim( GROQ_API_KEY );
+		}
+
+		$environment_key = getenv( 'GROQ_API_KEY' );
+		return is_string( $environment_key ) ? trim( $environment_key ) : '';
+	}
+
+	public static function tra_loi_ai() {
+		check_ajax_referer( 'tinhoc_chatbot_ai', 'nonce' );
+
+		$question = isset( $_POST['question'] ) ? sanitize_text_field( wp_unslash( $_POST['question'] ) ) : '';
+		$question = trim( mb_substr( $question, 0, 300 ) );
+		if ( '' === $question ) {
+			wp_send_json_error( array( 'message' => 'Vui lòng nhập câu hỏi.' ), 400 );
+		}
+
+		$api_key = self::lay_khoa_groq();
+		if ( '' === $api_key ) {
+			wp_send_json_error( array( 'message' => 'AI online chưa được cấu hình.' ), 503 );
+		}
+
+		$ip_address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$rate_key   = 'tinhoc_groq_' . md5( $ip_address );
+		$request_count = (int) get_transient( $rate_key );
+		if ( $request_count >= 10 ) {
+			wp_send_json_error( array( 'message' => 'Bạn đã vượt giới hạn 10 câu AI trong một giờ. Hãy thử lại sau.' ), 429 );
+		}
+		set_transient( $rate_key, $request_count + 1, HOUR_IN_SECONDS );
+
+		$data = self::du_lieu();
+		$faq_context = array();
+		foreach ( $data['faqs'] as $faq ) {
+			$faq_context[] = array(
+				'question' => $faq['question'],
+				'answer'   => $faq['answer'],
+			);
+		}
+
+		$system_prompt = 'Bạn là trợ lý FAQ của website khóa học tin học. Chỉ được dùng thông tin trong danh sách FAQ được cung cấp. Nếu câu hỏi không liên quan hoặc không thể xác minh bằng danh sách FAQ, hãy nói ngắn gọn rằng chưa có thông tin xác thực và đề nghị liên hệ giáo viên. Không bịa đặt. Trả lời bằng tiếng Việt, không quá 3 câu.';
+		$messages = array(
+			array(
+				'role'    => 'system',
+				'content' => $system_prompt . "\nDanh sách FAQ:\n" . wp_json_encode( $faq_context, JSON_UNESCAPED_UNICODE ),
+			),
+			array(
+				'role'    => 'user',
+				'content' => $question,
+			),
+		);
+
+		$response = wp_remote_post(
+			'https://api.groq.com/openai/v1/chat/completions',
+			array(
+				'timeout' => 20,
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $api_key,
+					'Content-Type'  => 'application/json',
+				),
+				'body' => wp_json_encode(
+					array(
+						'model'       => 'llama-3.1-8b-instant',
+						'messages'    => $messages,
+						'temperature' => 0.1,
+						'max_tokens'  => 300,
+					)
+				),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			wp_send_json_error( array( 'message' => 'Không thể kết nối AI lúc này.' ), 502 );
+		}
+
+		$status_code = (int) wp_remote_retrieve_response_code( $response );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( $status_code < 200 || $status_code >= 300 || ! is_array( $body ) ) {
+			wp_send_json_error( array( 'message' => 'Dịch vụ AI đang tạm gián đoạn.' ), 502 );
+		}
+
+		$answer = isset( $body['choices'][0]['message']['content'] ) ? trim( (string) $body['choices'][0]['message']['content'] ) : '';
+		if ( '' === $answer ) {
+			wp_send_json_error( array( 'message' => 'Dịch vụ AI không trả lời được câu hỏi này.' ), 502 );
+		}
+
+		wp_send_json_success( array( 'answer' => sanitize_text_field( $answer ) ) );
 	}
 }
 
