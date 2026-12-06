@@ -57,4 +57,12 @@ echo "== Bật theme con neve-tinhoc =="
 $WP theme activate neve-tinhoc
 $WP rewrite flush >/dev/null 2>&1 || true
 $WP cache flush >/dev/null 2>&1 || true
+
+echo "== Tránh slug courses trùng trang danh sách LearnPress =="
+COURSES_PAGE_ID=$($WP post list --post_type=page --name=courses --field=ID --format=ids 2>/dev/null | head -n 1)
+if [ -n "$COURSES_PAGE_ID" ]; then
+  $WP post update "$COURSES_PAGE_ID" --post_name=khoa-hoc >/dev/null
+  echo "   Đã đổi trang thường /courses/ sang /khoa-hoc/"
+fi
+$WP rewrite flush >/dev/null 2>&1 || true
 echo "XONG. Mở http://localhost:8080"

@@ -44,6 +44,7 @@ services:
         define('WP_DEBUG_DISPLAY', false);
     volumes:
       - wp_core:/var/www/html                                            # lõi WordPress, plugin tải về
+      - ./wordpress/wp-content/themes/neve:/var/www/html/wp-content/themes/neve   # theme cha Neve 4.2.16, chạy offline
       - ./wordpress/wp-content/themes/neve-tinhoc:/var/www/html/wp-content/themes/neve-tinhoc   # child theme của nhóm
       - ./wordpress/wp-content/uploads:/var/www/html/wp-content/uploads                           # ảnh, tài liệu (không đưa vào Git)
       - ./wordpress/wp-content/plugins/tai-lieu-bai-hoc:/var/www/html/wp-content/plugins/tai-lieu-bai-hoc   # plugin của nhóm
@@ -60,6 +61,7 @@ services:
       - "8080:80"
     volumes:
       - wp_core:/var/www/html:ro
+      - ./wordpress/wp-content/themes/neve:/var/www/html/wp-content/themes/neve:ro
       - ./wordpress/wp-content/themes/neve-tinhoc:/var/www/html/wp-content/themes/neve-tinhoc:ro
       - ./wordpress/wp-content/uploads:/var/www/html/wp-content/uploads:ro
       - ./wordpress/wp-content/plugins/tai-lieu-bai-hoc:/var/www/html/wp-content/plugins/tai-lieu-bai-hoc:ro
@@ -79,6 +81,7 @@ services:
         condition: service_started
     volumes:
       - wp_core:/var/www/html
+      - ./wordpress/wp-content/themes/neve:/var/www/html/wp-content/themes/neve
       - ./wordpress/wp-content/themes/neve-tinhoc:/var/www/html/wp-content/themes/neve-tinhoc
       - ./wordpress/wp-content/plugins/tai-lieu-bai-hoc:/var/www/html/wp-content/plugins/tai-lieu-bai-hoc
       - ./wordpress/wp-content/plugins/thong-ke-truy-cap:/var/www/html/wp-content/plugins/thong-ke-truy-cap

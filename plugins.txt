@@ -1,4 +1,4 @@
 # Mỗi dòng một plugin (tên thư mục trên wordpress.org), có thể thêm phiên bản sau dấu cách.
-learnpress 4.4.10
+# LearnPress 4.4.10 được đóng gói trong private-plugins/ để setup chạy offline.
 # learnpress-scorm KHÔNG có trên wordpress.org: để trong thư mục private-plugins/ (xem README).
 # akismet và hello.php là plugin mặc định của WordPress, đã có sẵn trong image, không cần ghi ở đây.

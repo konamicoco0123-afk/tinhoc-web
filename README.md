@@ -10,6 +10,15 @@ Nhóm phát triển child theme và plugin riêng. Giấy phép: GPL v2 trở l�
 - Cổng 8080 còn trống
 
 ## Chạy lần đầu
+
+Nếu nhận gói nộp dạng ZIP, giải nén rồi chạy ở thư mục đã giải nén:
+
+```
+setup.bat          (Windows)
+sh setup.sh        (Linux, Mac)
+```
+
+Nếu chạy từ kho Git:
 ```
 git clone https://github.com/konamicoco0123-afk/tinhoc-web.git
 cd tinhoc-web
@@ -17,9 +26,11 @@ setup.bat          (Windows)
 sh setup.sh        (Linux, Mac)
 ```
 Hai lệnh bên trong script là `docker compose up -d` rồi `docker compose run --rm wpcli`.
-Lần đầu mất khoảng 3 đến 5 phút. Xong thì mở http://localhost:8080 .
+Lần đầu có thể mất khoảng 3 đến 5 phút để tải Docker image và plugin. Xong thì mở http://localhost:8080.
 
-Tài khoản quản trị: hỏi trưởng nhóm (không ghi mật khẩu trong kho).
+## Tài khoản demo
+
+Thông tin đăng nhập demo được bàn giao riêng, không công khai mật khẩu trong repository.
 
 ## Chạy offline và đưa lên mạng (tùy chọn)
 Mặc định web chỉ chạy trên máy bạn tại http://localhost:8080 , không cần mạng, không cần tên miền hay hosting.
@@ -45,21 +56,34 @@ Lưu ý khi để web công khai: đặt mật khẩu quản trị mạnh, chỉ
 ## Những gì có trong kho
 | Thư mục / file | Nội dung |
 |---|---|
+| `wordpress/wp-content/themes/neve/` | Theme cha Neve 4.2.16, được đóng gói để chạy offline |
 | `wordpress/wp-content/themes/neve-tinhoc/` | Child theme: `style.css`, `functions.php`, `pages/*.html` (trang chủ, giới thiệu, liên hệ), `courses/*.html` (mô tả khóa học tùy chỉnh) |
 | `wordpress/wp-content/plugins/tai-lieu-bai-hoc/` | Plugin của nhóm: tài liệu tải về của bài học, shortcode `[tai_lieu_bai_hoc]`, đếm lượt tải |
 | `wordpress/wp-content/plugins/thong-ke-truy-cap/` | Plugin thống kê lượt xem trang và khóa học theo ngày, xem trong trang quản trị |
-| `wordpress/wp-content/plugins/tro-ly-hoc-tap/` | Chatbot FAQ cục bộ, trả lời câu hỏi thường gặp ngay trên trình duyệt, dùng được offline |
+| `wordpress/wp-content/plugins/tro-ly-hoc-tap/` | Chatbot FAQ offline; câu chưa khớp có thể dùng Groq khi đã cấu hình API |
 | `CHANGELOG.md` | Nhật ký thay đổi theo phiên bản |
 | `wordpress/wp-content/uploads/` | Ảnh và tài liệu của khóa học |
 | `database/tinhoc.sql` | Dữ liệu mẫu, tự nhập ở lần chạy đầu |
-| `plugins.txt` | Danh sách plugin tải tự động (LearnPress 4.4.10, Neve 4.2.16 ghim trong script) |
-| `private-plugins/` | Plugin không có trên wordpress.org (learnpress-scorm) |
+| `plugins.txt` | Danh sách plugin tải tự động từ WordPress.org; phần còn lại có trong gói |
+| `private-plugins/` | LearnPress 4.4.10 và add-on LearnPress SCORM 4.0.0, dùng để cài đặt offline |
 | `docker-compose.yml`, `nginx/`, `php/`, `scripts/` | Cấu hình môi trường |
 
-Không có trong kho (tải tự động): lõi WordPress, theme Neve, plugin tải về, `wp-config.php`.
+Không có trong kho (tải tự động): lõi WordPress và plugin tải về, `wp-config.php`. Theme Neve 4.2.16 được đưa trực tiếp vào gói để chạy ổn định offline.
 
-## Plugin không có trên wordpress.org (learnpress-scorm)
-Plugin `learnpress-scorm` nằm trong `private-plugins/learnpress-scorm/` và đã có trong kho. `setup.bat` tự chép vào WordPress và bật lên.
+## Chế độ chatbot
+
+- FAQ offline hoạt động không cần API hoặc Internet.
+- Câu khớp FAQ được trả lời ngay trên trình duyệt.
+- Câu chưa khớp có thể gọi Groq qua máy chủ WordPress để trả lời ngắn gọn các kiến thức tin học cơ bản.
+- Gói source/database không chứa khóa API Groq.
+- Nếu cần bật AI trong bản Docker, thêm `GROQ_API_KEY` vào `wp-config.php` hoặc cấu hình môi trường trước khi kích hoạt plugin.
+- Không lưu nội dung hội thoại; giới hạn dùng AI là 10 câu mỗi địa chỉ IP trong một giờ.
+
+## Plugin được đóng gói offline
+
+- `private-plugins/learnpress/` chứa LearnPress 4.4.10.
+- `private-plugins/learnpress-scorm/` chứa add-on LearnPress SCORM 4.0.0.
+- `setup.bat` hoặc `setup.sh` sẽ tự chép và kích hoạt cả hai plugin.
 
 ## Làm việc hằng ngày
 - Sửa giao diện: sửa `style.css` hoặc `pages/*.html`, tải lại trình duyệt là thấy.
@@ -67,21 +91,19 @@ Plugin `learnpress-scorm` nằm trong `private-plugins/learnpress-scorm/` và đ
 - Tắt: `docker compose down` (giữ dữ liệu). Làm lại từ đầu: `docker compose down -v` rồi chạy lại setup.
 - Mỗi người làm trên nhánh riêng, gửi Pull Request, không commit thẳng vào `main`.
 
-### Đẩy source giao diện lên GitHub (Windows)
-Chạy `push-source.bat` ở thư mục gốc dự án. Script chỉ stage file này, `README.md`, `CHANGELOG.md` và child theme `neve-tinhoc`; hiển thị danh sách file, yêu cầu nhập nội dung commit và xác nhận trước khi push lên `origin/main`.
-
-Script không đưa database, backup, uploads hay các thay đổi khác vào commit; cũng không triển khai website hoặc đồng bộ dữ liệu. Cần đang ở nhánh `main`, không có file stage sẵn và đã có commit mới nhất từ GitHub. Các source ngoài child theme cần được commit riêng.
+### Đóng góp mã nguồn
+Tạo nhánh riêng cho thay đổi, commit các file source liên quan và mở Pull Request để nhóm xem xét trước khi hợp nhất vào `main`. Không đưa database, backup, mật khẩu hoặc API key vào Pull Request công khai.
 
 ## Ảnh và tài liệu của khóa học (uploads)
 Thư mục `wordpress/wp-content/uploads` đã có trong kho, nên clone về là có đủ ảnh và tài liệu. Kho vì thế nặng khoảng 230MB, lần clone đầu hơi lâu.
 
 ## Cập nhật dữ liệu mẫu (trưởng nhóm)
-Khi nội dung trong web thay đổi và cần chia sẻ, xuất lại database (chạy trong cmd, không dùng PowerShell):
+Khi nội dung trong web thay đổi, có thể xuất database (chạy trong cmd, không dùng PowerShell):
 ```
 docker compose exec -T db sh -c "mysqldump -uwpuser -ptinhoc_pass --no-tablespaces --default-character-set=utf8mb4 wordpress > /tmp/tinhoc.sql"
 docker compose cp db:/tmp/tinhoc.sql database/tinhoc.sql
 ```
-Lưu ý: file này chứa tài khoản người dùng. Giữ kho ở chế độ Private, hoặc làm sạch dữ liệu trước khi công khai.
+Lưu ý: file này có thể chứa tài khoản, email và dữ liệu người dùng. Không cập nhật hoặc đẩy file database lên repository công khai; chỉ chia sẻ riêng trong gói bàn giao hoặc làm sạch dữ liệu trước khi phát hành.
 
 ## Sao lưu và phục hồi
 Sao lưu database (và thư mục `uploads`) vào thư mục `backups/` (không đưa vào Git):
