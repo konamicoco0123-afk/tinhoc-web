@@ -109,3 +109,4 @@ function tnh_hien_cot( $cot, $post_id ) {
 	}
 }
 add_action( 'manage_' . TNH_POST_TYPE . '_posts_custom_column', 'tnh_hien_cot', 10, 2 );
+require_once __DIR__ . '/includes/xuat-csv.php';
